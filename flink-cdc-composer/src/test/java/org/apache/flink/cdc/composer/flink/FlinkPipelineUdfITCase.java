@@ -53,12 +53,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
 import static org.apache.flink.configuration.CoreOptions.ALWAYS_PARENT_FIRST_LOADER_PATTERNS_ADDITIONAL;
-import static org.apache.flink.table.types.logical.utils.LogicalTypeChecks.isSingleFieldInterval;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
@@ -220,8 +218,8 @@ class FlinkPipelineUdfITCase {
                         String.format(
                                 "org.apache.flink.cdc.udf.examples.%s.GreeterFunctionWithParamsClass",
                                 language),
-                        Map.of("greeter.prefix","Hello"));
-        
+                        Map.of("greeter.prefix", "Hello"));
+
         // Setup pipeline
         Configuration pipelineConfig = new Configuration();
         pipelineConfig.set(PipelineOptions.PIPELINE_PARALLELISM, 1);
@@ -242,8 +240,8 @@ class FlinkPipelineUdfITCase {
 
         // Check the order and content of all received events
         String[] outputEvents = outCaptor.toString().trim().split("\n");
-        //TODO: figure out what the assertions should exactly look like in this case
-        assert(false);
+        // TODO: figure out what the assertions should exactly look like in this case
+        assert (false);
         /*
         assertThat(outputEvents)
                 .containsExactly(

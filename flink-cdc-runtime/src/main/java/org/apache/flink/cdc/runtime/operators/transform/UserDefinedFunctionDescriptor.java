@@ -71,13 +71,13 @@ public class UserDefinedFunctionDescriptor implements Serializable {
                 // Respect lifecycle method open(...) in case e.g. function configuration
                 // directly impacts relevant behaviour. One example is in fact to derive
                 // the function's return type based on configuration parameters.
-                clazz.getMethod("open",UserDefinedFunctionContext.class)
-                        .invoke(functionInstance,
-                                (UserDefinedFunctionContext) () -> Configuration.fromMap(parameters));
+                clazz.getMethod("open", UserDefinedFunctionContext.class)
+                        .invoke(
+                                functionInstance,
+                                (UserDefinedFunctionContext)
+                                        () -> Configuration.fromMap(parameters));
                 returnTypeHint =
-                        (DataType)
-                                clazz.getMethod("getReturnType")
-                                        .invoke(functionInstance);
+                        (DataType) clazz.getMethod("getReturnType").invoke(functionInstance);
             } else {
                 returnTypeHint = null;
             }

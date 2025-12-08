@@ -25,12 +25,12 @@ import org.apache.flink.cdc.common.udf.UserDefinedFunctionContext;
 /** This is an example UDF class for testing purposes only. */
 public class GreeterFunctionWithParamsClass implements UserDefinedFunction {
 
-    /** Configuration option for the UDF */
-    public static final ConfigOption<String> PREFIX_CONFIG = ConfigOptions
-            .key("greeter.prefix")
-            .stringType()
-            .noDefaultValue()
-            .withDescription("prefix used by the Greeter function");
+    /** This is a configuration option for the UDF. */
+    public static final ConfigOption<String> PREFIX_CONFIG =
+            ConfigOptions.key("greeter.prefix")
+                    .stringType()
+                    .noDefaultValue()
+                    .withDescription("prefix used by the Greeter function");
 
     String prefix;
 
@@ -42,13 +42,13 @@ public class GreeterFunctionWithParamsClass implements UserDefinedFunction {
 
         if (prefix == null) {
             throw new IllegalArgumentException(
-                "Greeter prefix configuration is required. Please set '" + PREFIX_CONFIG.key() +
-                "' in your YAML pipeline definition.");
+                    "Greeter prefix configuration is required. Please set '"
+                            + PREFIX_CONFIG.key()
+                            + "' in your YAML pipeline definition.");
         }
     }
 
     public String eval(String name) {
         return prefix + " " + name;
     }
-    
 }

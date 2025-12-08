@@ -71,7 +71,7 @@ public class UdfDef {
         }
 
         UdfDef udfDef = (UdfDef) o;
-        return Objects.equals(name, udfDef.name) 
+        return Objects.equals(name, udfDef.name)
                 && Objects.equals(classpath, udfDef.classpath)
                 && Objects.equals(parameters, udfDef.parameters);
     }
@@ -83,8 +83,15 @@ public class UdfDef {
 
     @Override
     public String toString() {
-        return "UdfDef{" + "name='" + name + '\'' 
-            + ", classpath='" + classpath + '\'' 
-            + ", parameters=" + parameters + '}';
+        return "UdfDef{"
+                + "name='"
+                + name
+                + '\''
+                + ", classpath='"
+                + classpath
+                + '\''
+                + ", parameters="
+                + parameters
+                + '}';
     }
 }

@@ -291,11 +291,14 @@ public class YamlPipelineDefinitionParser implements PipelineDefinitionParser {
     }
 
     private UdfDef toUdfDef(JsonNode udfNode) {
-        validateJsonNodeKeys(
-                "UDF",
-                udfNode,
-                Arrays.asList(UDF_FUNCTION_NAME_KEY, UDF_CLASSPATH_KEY),
-                Collections.emptyList());
+        // NOTE:recently introduced strict validation to only allow required
+        // keys and nothing else is contradictory when supporting arbitrary config params for UDFs
+        // hence this should be removed.
+        // validateJsonNodeKeys(
+        //         "UDF",
+        //         udfNode,
+        //         Arrays.asList(UDF_FUNCTION_NAME_KEY, UDF_CLASSPATH_KEY),
+        //         Collections.emptyList());
 
         String functionName =
                 checkNotNull(
@@ -309,7 +312,8 @@ public class YamlPipelineDefinitionParser implements PipelineDefinitionParser {
                                 "Missing required field \"%s\" in UDF configuration",
                                 UDF_CLASSPATH_KEY)
                         .asText();
-        Map<String, String> properties = mapper.convertValue(udfNode, new TypeReference<Map<String,String>>(){});
+        Map<String, String> properties =
+                mapper.convertValue(udfNode, new TypeReference<Map<String, String>>() {});
         properties.remove(UDF_FUNCTION_NAME_KEY);
         properties.remove(UDF_CLASSPATH_KEY);
         return new UdfDef(functionName, classpath, properties);

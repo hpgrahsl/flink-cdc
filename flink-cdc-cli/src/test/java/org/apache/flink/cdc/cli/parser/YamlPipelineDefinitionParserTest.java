@@ -199,7 +199,9 @@ class YamlPipelineDefinitionParserTest {
 
     @Test
     void testUdfWithParamsDefinition() throws Exception {
-        URL resource = Resources.getResource("definitions/pipeline-definition-with-udf-having-params.yaml");
+        URL resource =
+                Resources.getResource(
+                        "definitions/pipeline-definition-with-udf-having-params.yaml");
         YamlPipelineDefinitionParser parser = new YamlPipelineDefinitionParser();
         PipelineDef pipelineDef = parser.parse(new Path(resource.toURI()), new Configuration());
         assertThat(pipelineDef).isEqualTo(pipelineDefWithUdfHavingParameters);
@@ -677,7 +679,7 @@ class YamlPipelineDefinitionParserTest {
                             ImmutableMap.<String, String>builder()
                                     .put("parallelism", "1")
                                     .build()));
-        
+
     private final PipelineDef pipelineDefWithUdfHavingParameters =
             new PipelineDef(
                     new SourceDef("values", null, new Configuration()),
@@ -707,19 +709,18 @@ class YamlPipelineDefinitionParserTest {
                                     "inc",
                                     "org.apache.flink.cdc.udf.examples.java.AddOneFunctionClass",
                                     ImmutableMap.<String, String>builder()
-                                        .put("some.config.param", "abc")
-                                        .put("another.config.param", "123")
-                                        .build()),
+                                            .put("some.config.param", "abc")
+                                            .put("another.config.param", "123")
+                                            .build()),
                             new UdfDef(
                                     "format",
                                     "org.apache.flink.cdc.udf.examples.java.FormatFunctionClass",
                                     ImmutableMap.<String, String>builder()
-                                        .put("config.setting_1", "xyz")
-                                        .put("config.setting_2", "789")
-                                        .build())),
+                                            .put("config.setting_1", "xyz")
+                                            .put("config.setting_2", "789")
+                                            .build())),
                     Configuration.fromMap(
                             ImmutableMap.<String, String>builder()
                                     .put("parallelism", "1")
                                     .build()));
-
 }
