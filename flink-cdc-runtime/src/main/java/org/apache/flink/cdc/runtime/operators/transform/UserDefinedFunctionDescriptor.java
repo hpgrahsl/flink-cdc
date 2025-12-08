@@ -19,8 +19,10 @@ package org.apache.flink.cdc.runtime.operators.transform;
 
 import org.apache.flink.api.java.tuple.Tuple3;
 import org.apache.flink.cdc.common.annotation.Internal;
+import org.apache.flink.cdc.common.configuration.Configuration;
 import org.apache.flink.cdc.common.types.DataType;
 import org.apache.flink.cdc.common.udf.UserDefinedFunction;
+import org.apache.flink.cdc.common.udf.UserDefinedFunctionContext;
 
 import java.io.Serializable;
 import java.lang.reflect.InvocationTargetException;
@@ -65,10 +67,17 @@ public class UserDefinedFunctionDescriptor implements Serializable {
                 // We use reflection to invoke UDF methods since we may add more methods
                 // into UserDefinedFunction interface, thus the provided UDF classes
                 // might not be compatible with the interface definition in CDC common.
+                Object functionInstance = clazz.getConstructor().newInstance();
+                // Respect lifecycle method open(...) in case e.g. function configuration
+                // directly impacts relevant behaviour. One example is in fact to derive
+                // the function's return type based on configuration parameters.
+                clazz.getMethod("open",UserDefinedFunctionContext.class)
+                        .invoke(functionInstance,
+                                (UserDefinedFunctionContext) () -> Configuration.fromMap(parameters));
                 returnTypeHint =
                         (DataType)
                                 clazz.getMethod("getReturnType")
-                                        .invoke(clazz.getConstructor().newInstance());
+                                        .invoke(functionInstance);
             } else {
                 returnTypeHint = null;
             }

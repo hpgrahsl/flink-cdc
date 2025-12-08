@@ -17,6 +17,8 @@
 
 package org.apache.flink.cdc.composer.definition;
 
+import java.util.Collections;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -27,15 +29,24 @@ import java.util.Objects;
  * <ul>
  *   <li>name: Static method name of user-defined functions.
  *   <li>classpath: Fully-qualified class path of package containing given function.
+ *   <li>parameters: The parameters used to configure the function.
  * </ul>
  */
 public class UdfDef {
     private final String name;
     private final String classpath;
+    private final Map<String, String> parameters;
 
     public UdfDef(String name, String classpath) {
         this.name = name;
         this.classpath = classpath;
+        this.parameters = Collections.emptyMap();
+    }
+
+    public UdfDef(String name, String classpath, Map<String, String> parameters) {
+        this.name = name;
+        this.classpath = classpath;
+        this.parameters = parameters;
     }
 
     public String getName() {
@@ -44,6 +55,10 @@ public class UdfDef {
 
     public String getClasspath() {
         return classpath;
+    }
+
+    public Map<String, String> getParameters() {
+        return parameters;
     }
 
     @Override
@@ -56,16 +71,20 @@ public class UdfDef {
         }
 
         UdfDef udfDef = (UdfDef) o;
-        return Objects.equals(name, udfDef.name) && Objects.equals(classpath, udfDef.classpath);
+        return Objects.equals(name, udfDef.name) 
+                && Objects.equals(classpath, udfDef.classpath)
+                && Objects.equals(parameters, udfDef.parameters);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, classpath);
+        return Objects.hash(name, classpath, parameters);
     }
 
     @Override
     public String toString() {
-        return "UdfDef{" + "name='" + name + '\'' + ", classpath='" + classpath + '\'' + '}';
+        return "UdfDef{" + "name='" + name + '\'' 
+            + ", classpath='" + classpath + '\'' 
+            + ", parameters=" + parameters + '}';
     }
 }

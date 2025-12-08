@@ -309,8 +309,10 @@ public class YamlPipelineDefinitionParser implements PipelineDefinitionParser {
                                 "Missing required field \"%s\" in UDF configuration",
                                 UDF_CLASSPATH_KEY)
                         .asText();
-
-        return new UdfDef(functionName, classpath);
+        Map<String, String> properties = mapper.convertValue(udfNode, new TypeReference<Map<String,String>>(){});
+        properties.remove(UDF_FUNCTION_NAME_KEY);
+        properties.remove(UDF_CLASSPATH_KEY);
+        return new UdfDef(functionName, classpath, properties);
     }
 
     private TransformDef toTransformDef(JsonNode transformNode) {
