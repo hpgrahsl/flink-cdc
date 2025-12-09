@@ -26,13 +26,13 @@ import org.apache.flink.cdc.common.udf.UserDefinedFunctionContext;
 public class GreeterFunctionWithParamsClass implements UserDefinedFunction {
 
     /** This is a configuration option for the UDF. */
-    public static final ConfigOption<String> PREFIX_CONFIG =
+    static final ConfigOption<String> PREFIX_CONFIG =
             ConfigOptions.key("greeter.prefix")
                     .stringType()
                     .noDefaultValue()
                     .withDescription("prefix used by the Greeter function");
 
-    String prefix;
+    transient String prefix;
 
     @Override
     public void open(UserDefinedFunctionContext context) throws Exception {
